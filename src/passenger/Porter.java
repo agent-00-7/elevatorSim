@@ -9,8 +9,7 @@ import java.util.List;
 public class Porter extends Passenger {
 
     private final String name;
-    private final double cargoWeight; // kg
-
+    private final double cargoWeight;
     public Porter(String name, int age, double weight, double cargoWeight, Task task, List<Elevator> allElevators) {
         super(age, weight, task , Role.PORTER, allElevators);
         this.name = name;

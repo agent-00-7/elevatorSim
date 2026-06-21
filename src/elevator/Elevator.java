@@ -19,7 +19,7 @@ public abstract class Elevator implements Runnable , Shutdownable {
 
     private static final AtomicInteger ID_COUNTER = new AtomicInteger(0);
     private static final int    TRAVEL_MS_PER_FLOOR  = 100;
-    private static final double BREAKDOWN_PROBABILITY = 0.01;
+    private static final double BREAKDOWN_PROBABILITY = 0.002;
 
     private final int id;
     protected final double weightCapacity;
@@ -39,11 +39,11 @@ public abstract class Elevator implements Runnable , Shutdownable {
 
     protected Elevator(double weightCapacity, ElevatorAccessPolicy accessPolicy, FairnessStrategy fairnessStrategy) {
         this.id = ID_COUNTER.getAndIncrement();
-        this.weightCapacity   = weightCapacity;
-        this.accessPolicy     = accessPolicy;
+        this.weightCapacity = weightCapacity;
+        this.accessPolicy = accessPolicy;
         this.fairnessStrategy = fairnessStrategy;
-        this.currentFloor     = 0;
-        this.direction        = 1;
+        this.currentFloor = 0;
+        this.direction = 1;
     }
 
     public void setBreakdownObserver(BreakdownObserver observer) {
@@ -70,12 +70,11 @@ public abstract class Elevator implements Runnable , Shutdownable {
 
         int nextFloor = currentFloor + direction;
         Thread.sleep(TRAVEL_MS_PER_FLOOR);
-        SystemStats.getInstance().addTravelTime(TRAVEL_MS_PER_FLOOR);
         currentFloor = nextFloor;
     }
 
     private void performDropOff() {
-        System.out.println("[ELEVATOR-" + id + "] dropping off Passenger-" + currentPassenger.getId() + " at floor " + currentFloor);
+        /*System.out.println("[ELEVATOR-" + id + "] dropping off Passenger-" + currentPassenger.getId() + " at floor " + currentFloor);*/
         if (WeightController != null) {
             WeightController.releaseWeight(currentPassenger.getWeight());
         }

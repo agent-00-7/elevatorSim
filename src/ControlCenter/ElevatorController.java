@@ -21,7 +21,7 @@ import java.util.Random;
 
 public class ElevatorController {
     private static final int NUM_PASSENGERS = 10;
-    private static final double WEIGHT_LIMIT_KG = 2_000.0; // bonus
+    private static final double WEIGHT_LIMIT_KG = 2_000.0;
 
     private final List<Elevator> elevators   = new ArrayList<>();
     private final List<Passenger> passengers  = new ArrayList<>();
