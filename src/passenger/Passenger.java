@@ -42,7 +42,7 @@ public abstract class Passenger implements Runnable, Shutdownable {
         this.currentFloor = 0;
     }
 
-    private static final long QUEUE_TIMEOUT_MS = 10_000;
+    private static final long QUEUE_TIMEOUT_MS = 1_000;
 
 
     private void travelToFloor(int targetFloor) throws InterruptedException {
@@ -65,7 +65,6 @@ public abstract class Passenger implements Runnable, Shutdownable {
             droppedMidWay = false;
             queue.enqueue(this);
 
-            System.out.println("[PASSENGER] " + describe() + " (id=" + id + ") waiting in queue of Elevator-" + chosen.getId() + " at floor " + currentFloor);
 
             queue.waitForSelection(this, QUEUE_TIMEOUT_MS);
 

@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 public abstract class Elevator implements Runnable , Shutdownable {
 
     private static final AtomicInteger ID_COUNTER = new AtomicInteger(0);
-    private static final int    TRAVEL_MS_PER_FLOOR  = 200;
+    private static final int    TRAVEL_MS_PER_FLOOR  = 100;
     private static final double BREAKDOWN_PROBABILITY = 0.01;
 
     private final int id;

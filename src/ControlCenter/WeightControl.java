@@ -10,8 +10,12 @@ public class WeightControl {
         this.totalKg = 0;
     }
     public synchronized boolean tryBoard(double passengerWeightKg) {
+        boolean printed = false;
         while (totalKg + passengerWeightKg > limitKg) {
-            System.out.println("[WEIGHT] Limit reached (" + totalKg + "/" + limitKg + "kg). Waiting...");
+            if (!printed) {
+                System.out.println("[WEIGHT] Limit reached. Waiting...");
+                printed = true;
+            }
             try {
                 wait();
             } catch (InterruptedException e) {
@@ -20,7 +24,7 @@ public class WeightControl {
             }
         }
         totalKg += passengerWeightKg;
-        System.out.println("[GLOBAL_WEIGHT] Boarded +" + passengerWeightKg + "kg → total=" + totalKg + "/" + limitKg + "kg");
+        /*System.out.println("[WEIGHT] Boarded +" + passengerWeightKg + "kg → total=" + totalKg + "/" + limitKg + "kg");*/
         return true;
     }
     public synchronized void releaseWeight(double passengerWeightKg) {

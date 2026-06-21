@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Random;
 
 public class ElevatorController {
-    private static final int NUM_PASSENGERS = 2;
+    private static final int NUM_PASSENGERS = 10;
     private static final double WEIGHT_LIMIT_KG = 2_000.0; // bonus
 
     private final List<Elevator> elevators   = new ArrayList<>();
@@ -137,7 +137,7 @@ public class ElevatorController {
             Thread t = new Thread(p, "Passenger-" + p.getId());
             threads.add(t);
             try {
-                Thread.sleep(300);
+                Thread.sleep(50);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
