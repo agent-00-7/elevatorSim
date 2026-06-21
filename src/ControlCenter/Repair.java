@@ -19,9 +19,6 @@ public class Repair implements BreakdownObserver {
 
     @Override
     public synchronized void notifyBreakdown(Elevator brokenElevator) {
-        System.out.println("[REPAIR] Elevator-" + brokenElevator.getId() + " reported breakdown at floor " +
-                brokenElevator.getCurrentFloor() + ". Waiting for repairman.");
-
         while (Repairmen.isEmpty()) {
             try {
                 wait();
