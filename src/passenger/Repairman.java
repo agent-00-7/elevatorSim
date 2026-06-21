@@ -9,7 +9,7 @@ import java.util.List;
 
 public class Repairman extends Passenger{
 
-    private static final long REPAIR_DURATION_MS = 4_000; // time to fix an elevator
+    private static final long REPAIR_DURATION_MS = 1_500;
 
     private final String name;
     private final Repair repair;

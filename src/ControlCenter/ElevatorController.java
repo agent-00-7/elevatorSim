@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Random;
 
 public class ElevatorController {
-    private static final int NUM_PASSENGERS = 10;
+    private static final int NUM_PASSENGERS = 2;
     private static final double WEIGHT_LIMIT_KG = 2_000.0; // bonus
 
     private final List<Elevator> elevators   = new ArrayList<>();
@@ -53,15 +53,15 @@ public class ElevatorController {
     }
     private void createElevators(int total) {
         List<String> types = new ArrayList<>();
+        String[] cycle = {"PUBLIC", "VIP", "CARGO"};
         if (total >= 3) {
             types.add("PUBLIC");
             types.add("VIP");
             types.add("CARGO");
-            for (int i = 3; i < total; i++) types.add("PUBLIC");
+            for (int i = 3; i < total; i++) types.add(cycle[i % 3]);
         }
         else {
-            String[] cycle = {"PUBLIC", "VIP", "CARGO"};
-            for (int i = 0; i < total; i++) types.add(cycle[i % 3]);
+            for(int i = 0; i < total; i++) types.add(cycle[i]);
         }
 
         FairnessStrategy[] strategies = {
@@ -101,7 +101,7 @@ public class ElevatorController {
             double weight = 50.0 + rng.nextInt(71);
 
             Priority priority   = Priority.values()[rng.nextInt(Priority.values().length)];
-            int taskFloor  = 1 + rng.nextInt(numFloors );
+            int taskFloor  = 1 + rng.nextInt(numFloors -1);
             long durationMs = 100 + rng.nextInt(500);
             Task task = new Task(priority, taskFloor, durationMs);
 
@@ -149,7 +149,7 @@ public class ElevatorController {
 
         passengers.forEach(Passenger::shutdown);
         elevators.forEach(Elevator::shutdown);
-
+        threads.forEach(Thread::interrupt);
         for (Thread t : threads) {
             try {
                 t.join(3_000);

@@ -25,7 +25,6 @@ public class WeightControl {
     }
     public synchronized void releaseWeight(double passengerWeightKg) {
         totalKg = Math.max(0, totalKg - passengerWeightKg);
-        /*System.out.println("[GLOBAL_WEIGHT] Released " + passengerWeightKg + "kg → total=" + totalKg + "/" + limitKg + "kg");*/
         notifyAll();
     }
 }

@@ -19,7 +19,7 @@ public abstract class Elevator implements Runnable , Shutdownable {
 
     private static final AtomicInteger ID_COUNTER = new AtomicInteger(0);
     private static final int    TRAVEL_MS_PER_FLOOR  = 200;
-    private static final double BREAKDOWN_PROBABILITY = 0.05;
+    private static final double BREAKDOWN_PROBABILITY = 0.01;
 
     private final int id;
     protected final double weightCapacity;
@@ -93,9 +93,7 @@ public abstract class Elevator implements Runnable , Shutdownable {
         if (WeightController != null) {
             boolean ok = WeightController.tryBoard(candidate.getWeight());
             if (!ok) {
-                candidate.markSelected();
-                performDropOff();
-                queue.enqueue(candidate);
+                candidate.notifyDropped(currentFloor);
                 return;
             }
         }
